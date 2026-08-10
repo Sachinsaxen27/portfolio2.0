@@ -8,7 +8,7 @@ import Tailwind from '../assets/tailwindcss.svg'
 import rest from '../assets/rest.png'
 import Lightfall from './Effect/Lightfall';
 import { FaFileDownload } from "react-icons/fa";
-import resume from '../assets/ResumeEx_removed.pdf'
+import resume from '../assets/NewResumeEx.pdf'
 import Footer from './Footer';
 import PageTitle from './PageTitle';
 function AboutMe() {
