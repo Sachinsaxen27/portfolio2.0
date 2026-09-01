@@ -3,7 +3,7 @@ import LogoLoop from './Effect/LogoLoop'
 import {
   SiNextdotjs, SiTypescript, SiTailwindcss, SiJavascript,
   SiHtml5, SiBootstrap, SiRedux, SiMui, SiNodedotjs,
-  SiMongodb, SiExpress, SiGit, SiGithub, SiVite, SiPostman
+  SiMongodb, SiExpress, SiGit, SiGithub, SiVite, SiPostman,SiMysql 
 } from 'react-icons/si';
 import Lightfall from './Effect/Lightfall'
 import { SlScreenDesktop } from "react-icons/sl";
@@ -95,6 +95,7 @@ function SkillsSection() {
     { node: <span className="font-semibold text-xl">Node.JS</span> },
     { node: <span className="font-semibold text-xl">JavaScript</span> },
     { node: <span className="font-semibold text-xl">MongoDB</span> },
+    { node: <span className="font-semibold text-xl">MySQL</span> },
     { node: <span className="font-semibold text-xl">Redux</span> },
     { node: <span className="font-semibold text-xl">RestAPI</span> },
   ];
@@ -118,6 +119,7 @@ function SkillsSection() {
     { icon: <SiMongodb className="text-[#47A248] text-[28px]" />, label: 'MongoDB' },
     { icon: <SiExpress className="text-white    text-[28px]" />, label: 'Express' },
     { icon: <img src={auth} alt="JWT" className="w-7 h-7 object-contain" />, label: 'JWT' },
+    { icon: <SiMysql className="text-[#00A4C7] text-[28px]" />, label: 'MySQL' },
   ];
 
   const techSkills = [
