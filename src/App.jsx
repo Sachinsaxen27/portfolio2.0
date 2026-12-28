@@ -14,6 +14,7 @@ import Footer from './component/Footer'
 import AboutMe from './component/AboutMe'
 import ScrollToTop from './component/ScrollToTop'
 import Contact from './component/Contact'
+import Projects from './component/Projects'
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
@@ -43,6 +44,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HeroSection />} />
               <Route exact path='/about' element={<AboutMe/>}/> 
+              <Route exact path='/project' element={<Projects/>}/>
               <Route exact path="/skills" element={<SkillsSection />} />
               <Route exact path='/contact' element={<Contact/>}/>
             </Routes>

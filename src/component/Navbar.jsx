@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'Home',           to: '/' },
   { label: 'About Me',       to: '/about' },
   { label: 'Skills',         to: '/skills' },
-  { label: 'Projects',       to: '' },
+  { label: 'Projects',       to: '/project' },
   { label: 'Contact',to: '/contact' },
 ]
 
