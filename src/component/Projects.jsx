@@ -1,28 +1,77 @@
 "use client";
 
 // src/component/Projects.jsx   |   npm install motion ogl
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion } from "motion/react";
 import Lightfall from "./Effect/Lightfall";
-
+import yatrivo1 from '../assets/yatrivo1.png'
+import yatrivo2 from '../assets/yatrivo2.png'
+import yatrivo3 from '../assets/yatrivo3.png'
+import yatrivo4 from '../assets/yatrivo4.png'
+import sas1 from '../assets/sas1.png'
+import sas2 from '../assets/sas2.png'
+import sas3 from '../assets/sas3.png'
+import sas4 from '../assets/sas4.png'
+import ticket1 from '../assets/ticket1.png'
+import note1 from '../assets/note1.png'
 // Dummy data. `flow` = request path through the app, `image` = optional screenshot URL
 const PROJECTS = [
-  { title: "ShopSphere", year: "2026", colors: ["#FF6A00", "#FF2D9B"],
-    summary: "An online store with cart, payments and an admin dashboard.",
-    stack: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-    flow: ["Next.js storefront", "Express API", "Stripe checkout", "MongoDB"], image: "", live: "#", code: "#" },
-  { title: "ChatPulse", year: "2025", colors: ["#7C3AED", "#22D3EE"],
-    summary: "Real-time team chat with rooms, typing indicators and history.",
-    stack: ["React", "Socket.io", "Express"],
-    flow: ["React client", "Socket.io", "Express server", "Message store"], image: "", live: "#", code: "#" },
-  { title: "TaskOrbit", year: "2025", colors: ["#C084FC", "#FF6A8B"],
-    summary: "A task board that keeps working when the connection drops.",
-    stack: ["React", "Zustand", "IndexedDB"],
-    flow: ["Drag and drop UI", "Zustand store", "IndexedDB", "Sync queue"], image: "", live: "#", code: "#" },
-  { title: "AuthKit API", year: "2024", colors: ["#22D3EE", "#5227FF"],
-    summary: "A login service with refresh tokens, roles and rate limiting.",
-    stack: ["Node.js", "PostgreSQL", "Redis"],
-    flow: ["Client request", "Rate limiter", "Auth service", "PostgreSQL"], image: "", live: "#", code: "#" },
+  {
+    title: "Yatrivo",
+    year: "2026",
+    colors: ["#FF6A00", "#FF2D9B"],
+    summary: "A multi-transport booking platform for booking bus, flight, and train tickets, featuring an organization-based admin dashboard for managing transport operations, routes, bookings, and seat availability.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"],
+    flow: ["React booking interface", "Express REST API", "MongoDB database", "Razorpay payments", "Organization admin dashboard"],
+    image: [yatrivo1, yatrivo2, yatrivo3, yatrivo4],
+    live: "#",
+    code: "#"
+  },
+  {
+    title: "Smart Attendance System",
+    year: "2025",
+    colors: ["#7C3AED", "#22D3EE"],
+    summary: "A role-based attendance management system for students and employees, featuring day-wise attendance tracking, accurate timestamps, date-based records, and authorized dashboard access.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
+    flow: ["Role-based login", "Attendance marking", "Timestamp and date tracking", "MongoDB records", "Authorized dashboards"],
+    image: [sas1,sas2,sas3,sas4],
+    live: "#",
+    code: "#"
+  },
+  {
+    title: "Ticket Management System",
+    year: "2025",
+    colors: ["#C084FC", "#FF6A8B"],
+    summary: "A centralized ticket management platform where users can raise support requests, track resolutions, and assign tickets to team members through role-based dashboards with permission-controlled access.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
+    flow: ["User ticket creation", "Ticket assignment", "Team member dashboard", "Role-based permissions", "Ticket resolution and tracking"],
+    image: [ticket1],
+    live: "#",
+    code: "#"
+  },
+  {
+    title: "KBlog",
+    year: "2025",
+    colors: ["#22D3EE", "#5227FF"],
+    summary: "A blogging platform where users can explore and read articles, publish their own blogs, and save posts from other authors for later reading.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    flow: ["User authentication", "Blog creation", "Blog publishing", "Explore and read blogs", "Save favorite blogs"],
+    image: "",
+    live: "#",
+    code: "#"
+  },
+  {
+    title: "Personal Notebook",
+    year: "2024",
+    colors: ["#10B981", "#22D3EE"],
+    summary: "A lightweight personal notebook application built with React.js and Local Storage, allowing users to create, edit, delete, and manage notes with persistent browser-based storage.",
+    stack: ["React.js", "JavaScript", "Local Storage", "CSS"],
+    flow: ["React user interface", "Create and edit notes", "Local Storage persistence", "Retrieve saved notes"],
+    image: [note1],
+    live: "#",
+    code: "#"
+  }
+
 ];
 
 const LIGHT_COLORS = ["#A6C8FF", "#5227FF", "#FF9FFC"];
@@ -36,6 +85,8 @@ function XRay({ project }) {
   const x = useMotionValue(100);
   const clip = useMotionTemplate`inset(0 0 0 ${x}%)`;
   const left = useMotionTemplate`${x}%`;
+  const shots = [project.image].flat().filter(Boolean); // handles "", one image or an array
+  const [shot, setShot] = useState(0);
 
   // The beam sweeps in once, which shows people it can be dragged
   useEffect(() => {
@@ -47,7 +98,9 @@ function XRay({ project }) {
   return (
     <div ref={ref} className="relative h-80 overflow-hidden rounded-3xl border border-white/15 bg-[#080326] focus-within:ring-2 focus-within:ring-white md:h-[420px]">
       {project.image ? (
-        <img src={project.image} alt={`${project.title} screenshot`} className="h-full w-full object-cover object-left-top" />
+        <img src={shots[shot]} alt={`${project.title} screenshot ${shot + 1}`}
+          className="h-full w-full object--fit object-left-top" />
+        // <img src={project.image} alt={`${project.title} screenshot`} className="h-full w-full object-cover object-left-top" />
       ) : (
         <div aria-hidden="true" className="h-full p-5 md:p-8" style={{ background: `radial-gradient(circle at 20% 0%, ${from}66, transparent 65%)` }}>
           <div className="h-4 w-1/3 rounded-full bg-white/70" />
@@ -80,6 +133,17 @@ function XRay({ project }) {
         aria-label={`Reveal how ${project.title} works`}
         onChange={(e) => { sweep.current?.stop(); x.set(Number(e.target.value)); }}
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" style={{ touchAction: "pan-y" }} />
+      {shots.length > 1 && (
+        <div className="absolute bottom-3 left-3 z-10 flex gap-1 rounded-full bg-black/70 px-2 py-1">
+          {shots.map((src, i) => (
+            <button key={src} type="button" onClick={() => setShot(i)}
+              aria-label={`Show screenshot ${i + 1}`} aria-pressed={shot === i}
+              className="flex h-6 w-6 items-center justify-center">
+              <span className={`h-2.5 w-2.5 rounded-full ${shot === i ? "bg-white" : "bg-white/40"}`} />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
