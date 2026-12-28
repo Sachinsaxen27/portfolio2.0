@@ -35,10 +35,11 @@ const LAYERS = [
 
 // Dummy data: list only skills each project really uses
 const USED_IN = {
-  ShopSphere: ['Next.js', 'Node.js', 'Express', 'MongoDB'],
-  ChatPulse: ['React', 'Node.js', 'Express', 'REST API'],
-  TaskOrbit: ['React', 'TypeScript', 'Tailwind', 'Vite'],
-  'AuthKit API': ['Node.js', 'JWT', 'MySQL', 'Postman'],
+  Yatrivo: ['React.js',"Next.js", 'Node.js', 'Express', 'MongoDB',"JavaScript","Git","GitHub"],
+  "Smart Attendance System": ['React', 'Node.js', 'Express', 'REST API',"Redux","Git","GitHub"],
+  "Ticket Management System": ['React', 'JavaScript', 'Tailwind', 'Vite',"Material UI","Git","GitHub"],
+  'K Blog': ["React.js",'Node.js', 'JWT', 'MongoDB', 'Postman',"Bootstrap"],
+  "Peronal Note App":["React.js"]
 };
 
 const projectsFor = (skill) => Object.keys(USED_IN).filter((p) => USED_IN[p].includes(skill));

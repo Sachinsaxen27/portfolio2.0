@@ -154,16 +154,18 @@ function BookCover() {
                     <span>👤</span> About Me
                   </button>
                 </Link>
-                <button
-                  className=" flex items-center justify-center gap-2
+                <Link to='/project'>
+                  <button
+                    className=" flex items-center justify-center gap-2
                   px-6 py-3 rounded-xl w-full xs:w-auto
                   border border-white/25 bg-white/8 backdrop-blur-sm
                   text-white font-semibold text-sm
                   hover:bg-white/15 hover:border-white/45
                   active:scale-95 hover:scale-105 transition-all duration-300"
-                >
-                  <span>👁️</span> View Work
-                </button>
+                  >
+                    <span>👁️</span> View Work
+                  </button>
+                </Link>
               </div>
 
             </div>

@@ -3,7 +3,7 @@ import icon from '../assets/gitlab.svg'
 import { SiGithub } from 'react-icons/si'
 import { FaLinkedinIn } from 'react-icons/fa'
 import { HiArrowUpRight } from 'react-icons/hi2'
-import { Link } from 'react-router-dom'
+import { Link, Links } from 'react-router-dom'
 
 function Footer() {
     const navLinks = [{ label: 'Home', to: '/' },
@@ -20,16 +20,20 @@ function Footer() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-10 md:mb-12 px-4">
-                <button className="px-6 py-2.5 rounded-full border border-white/30 text-white text-sm font-semibold
+                <Link to='/contact'>
+                    <button className="px-6 py-2.5 rounded-full border border-white/30 text-white text-sm font-semibold
                     bg-white/10 backdrop-blur-md hover:bg-white/20 hover:border-white/50
                     transition-all duration-300 cursor-pointer shadow-lg w-full sm:w-auto">
-                    Get in Touch
-                </button>
-                <button className="px-6 py-2.5 rounded-full border border-purple-400/80 text-white text-sm font-semibold
+                        Get in Touch
+                    </button>
+                </Link>
+                <Link to='/project'>
+                    <button className="px-6 py-2.5 rounded-full border border-purple-400/80 text-white text-sm font-semibold
                     bg-purple-600/40 backdrop-blur-md hover:bg-purple-600/60 hover:border-purple-300
                     transition-all duration-300 cursor-pointer shadow-lg shadow-purple-900/40 w-full sm:w-auto">
-                    View Projects
-                </button>
+                        View Projects
+                    </button>
+                </Link>
             </div>
 
             {/* Main Footer Content */}

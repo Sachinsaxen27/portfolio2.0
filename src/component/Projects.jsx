@@ -24,8 +24,32 @@ const PROJECTS = [
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"],
     flow: ["React booking interface", "Express REST API", "MongoDB database", "Razorpay payments", "Organization admin dashboard"],
     image: [yatrivo1, yatrivo2, yatrivo3, yatrivo4],
-    live: "#",
-    code: "#"
+
+    live: [
+      {
+        label: "User Website",
+        url: "https://yatrivo-frontend.vercel.app/"
+      },
+      {
+        label: "Admin Dashboard",
+        url: "https://yatrivo-admin-frontend.vercel.app/"
+      }
+    ],
+
+    code: [
+      {
+        label: "Frontend Repository",
+        url: "https://github.com/Sachinsaxen27/Yatrivo-frontend.git"
+      },
+      {
+        label: "Admin Repository",
+        url: "https://github.com/Sachinsaxen27/Yatrivo-Admin-frontend.git"
+      },
+      {
+        label: "Backend Repository",
+        url: "https://github.com/Sachinsaxen27/Yatrivo-backend.git"
+      }
+    ]
   },
   {
     title: "Smart Attendance System",
@@ -34,9 +58,21 @@ const PROJECTS = [
     summary: "A role-based attendance management system for students and employees, featuring day-wise attendance tracking, accurate timestamps, date-based records, and authorized dashboard access.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
     flow: ["Role-based login", "Attendance marking", "Timestamp and date tracking", "MongoDB records", "Authorized dashboards"],
-    image: [sas1,sas2,sas3,sas4],
-    live: "#",
-    code: "#"
+    image: [sas1, sas2, sas3, sas4],
+    live: [{
+      label: "Website",
+      url: "https://sas-frontend-nu.vercel.app/"
+    }],
+    code: [
+      {
+        label: "Frontend Repository",
+        url: "https://github.com/Sachinsaxen27/SAS_frontend.git"
+      },
+      {
+        label: "Backend Repository",
+        url: "https://github.com/Sachinsaxen27/SAS_backend.git"
+      }
+    ]
   },
   {
     title: "Ticket Management System",
@@ -46,8 +82,20 @@ const PROJECTS = [
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS"],
     flow: ["User ticket creation", "Ticket assignment", "Team member dashboard", "Role-based permissions", "Ticket resolution and tracking"],
     image: [ticket1],
-    live: "#",
-    code: "#"
+    live:[ {
+      label: "User Website",
+      url: "https://effulgent-kheer-5773e8.netlify.app/"
+    }],
+    code: [
+      {
+        label: "Frontend Repository",
+        url: "https://github.com/Sachinsaxen27/Ticketing-System.git"
+      },
+      {
+        label: "Backend Repository",
+        url: "https://github.com/Sachinsaxen27/ticketsystem-backend.git"
+      }
+    ]
   },
   {
     title: "KBlog",
@@ -57,8 +105,20 @@ const PROJECTS = [
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     flow: ["User authentication", "Blog creation", "Blog publishing", "Explore and read blogs", "Save favorite blogs"],
     image: "",
-    live: "#",
-    code: "#"
+    live: [{
+      label: "User Website",
+      url: "/"
+    }],
+    code: [
+      {
+        label: "Frontend Repository",
+        url: "https://github.com/Sachinsaxen27/K-Blog.git"
+      },
+      {
+        label: "Backend Repository",
+        url: "https://github.com/Sachinsaxen27/K-Blog/tree/main/BloggerBAckend"
+      }
+  ]
   },
   {
     title: "Personal Notebook",
@@ -68,8 +128,16 @@ const PROJECTS = [
     stack: ["React.js", "JavaScript", "Local Storage", "CSS"],
     flow: ["React user interface", "Create and edit notes", "Local Storage persistence", "Retrieve saved notes"],
     image: [note1],
-    live: "#",
-    code: "#"
+    live:[ {
+      label: "Website",
+      url: "https://personalnotes001.netlify.app/"
+    }],
+    code: [
+      {
+        label:"Frontend Repository",
+        url:'https://github.com/Sachinsaxen27/notesapp.git'
+      }
+    ]
   }
 
 ];
@@ -179,8 +247,32 @@ export default function Projects({ withBackground = true }) {
               <p className="mt-3 leading-relaxed text-slate-300">{p.summary}</p>
               <p className="mt-3 font-mono text-sm text-slate-400">{p.stack.join(", ")}</p>
               <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-                <a href={p.live} className="rounded-xl bg-gradient-to-r from-orange-600 to-pink-600 px-5 py-3">Open live site</a>
-                <a href={p.code} className="rounded-xl border border-white/25 px-5 py-3 hover:bg-white/10">View source</a>
+                {p.live?.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl bg-gradient-to-r from-orange-600 to-pink-600 px-5 py-3 hover:opacity-90"
+                  >
+                    {item.label} ↗
+                  </a>
+                ))}
+
+                {/* GitHub repositories */}
+                {p.code?.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl border border-white/25 px-5 py-3 hover:bg-white/10"
+                  >
+                    {item.label} ↗
+                  </a>
+                ))}
+                {/* <a href={p.live} className="rounded-xl bg-gradient-to-r from-orange-600 to-pink-600 px-5 py-3">Open live site</a>
+                <a href={p.code} className="rounded-xl border border-white/25 px-5 py-3 hover:bg-white/10">View source</a> */}
               </div>
             </div>
           </article>
