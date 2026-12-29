@@ -2,7 +2,6 @@ import './App.css'
 import HTMLFlipBook from 'react-pageflip'
 // import BookCover from './component/BookCover'
 import HeroSection from './component/HeroSection'
-import Book from './component/Book'
 import SplashCursor from './component/Splashcursor'
 import TargetCursor from './component/Effect/TargetCursor'
 import { useEffect, useState } from 'react'
@@ -33,7 +32,6 @@ function App() {
           hoverDuration={0.2}
         />
       </div>
-      {/* <Book /> */}
       {isLoading ? <Welcome /> :
         <>
           <Router>
