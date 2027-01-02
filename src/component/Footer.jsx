@@ -116,7 +116,7 @@ function Footer() {
                 <div className="h-px bg-linear-to-r from-transparent via-purple-400/60 to-transparent mb-5" />
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pb-8
                     text-white/60 text-xs font-medium text-center">
-                    <span>© 2025 Sachin Saxena. All rights reserved.</span>
+                    <span>© 2027 Sachin Saxena. All rights reserved.</span>
                     <span className="text-purple-300/70">Built with React & Tailwind</span>
                 </div>
             </div>

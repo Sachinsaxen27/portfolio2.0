@@ -2,7 +2,6 @@ import './App.css'
 import HTMLFlipBook from 'react-pageflip'
 // import BookCover from './component/BookCover'
 import HeroSection from './component/HeroSection'
-import SplashCursor from './component/Splashcursor'
 import TargetCursor from './component/Effect/TargetCursor'
 import { useEffect, useState } from 'react'
 import Welcome from './component/Welcome'
@@ -23,7 +22,6 @@ function App() {
   })
   return (
     <>
-      {/* <SplashCursor /> */}
       <div className='hidden lg:block'>
         <TargetCursor
           spinDuration={2}
